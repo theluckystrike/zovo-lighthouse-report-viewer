@@ -53,7 +53,7 @@
           ${errChip}${warnChip}
         </div>
         <div class="toolbar">
-          <input id="q" type="search" placeholder="Filter by audit, Core Web Vital, category or rule..." />
+          <input id="q" type="search" placeholder="Filter by audit, CWV metric, category or rule..." />
           <select id="kindFilter">
             <option value="">All entries</option>
             <option value="hotspot">Audits &amp; Vitals</option>
@@ -74,7 +74,7 @@
       </div>
       <div class="main">
         <div id="leftPane" class="tablewrap"></div>
-        <div id="detail" class="detail"><p class="muted">Select a category, Core Web Vital or audit row to inspect score, savings and findings.</p></div>
+        <div id="detail" class="detail"><p class="muted">Select a category, CWV metric or audit row to inspect score, savings and findings.</p></div>
       </div>
       <div class="pager">
         <button id="prev" type="button">Prev</button>
@@ -128,7 +128,7 @@
     if (state.tab === 'hotspots') {
       const list = s.hotspots || [];
       pane.innerHTML = list.length
-        ? `<table><thead><tr><th>Audit / Vital</th><th>Category</th><th>Value / Savings</th><th>Score</th><th>Status</th></tr></thead><tbody>${
+        ? `<table><thead><tr><th>Audit / CWV Metric</th><th>Category</th><th>Value / Savings</th><th>Score</th><th>Status</th></tr></thead><tbody>${
           list.map((h) => `<tr data-idx="${h.index}"><td>${esc(h.name)}</td><td>${esc(h.scope)}</td><td>${esc(h.value)}</td><td>${esc(h.scoreText)}</td><td class="${riskClass(h.risk)}">${esc(h.risk)}</td></tr>`).join('')
         }</tbody></table>`
         : '<p class="muted">No audit or Core Web Vitals rows.</p>';
