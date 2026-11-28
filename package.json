@@ -1,0 +1,288 @@
+{
+  "name": "zovo-lighthouse-report-viewer",
+  "displayName": "Lighthouse Report Viewer",
+  "description": "Inspect Lighthouse .lighthouse.json/.lhr.json, WebPageTest and Core Web Vitals JSON offline: LCP/CLS/TBT, failing audits and secret leaks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-lighthouse-report-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-lighthouse-report-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-lighthouse-report-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "lighthouse",
+    "web-vitals",
+    "lcp",
+    "cls",
+    "performance",
+    "webpagetest",
+    "lhci",
+    "accessibility",
+    "seo",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-lighthousereport.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-lighthousereport.viewer",
+        "displayName": "Lighthouse Report Viewer",
+        "selector": [
+          { "filenamePattern": "*.lighthouse.json" },
+          { "filenamePattern": "*.lhr.json" },
+          { "filenamePattern": "*lighthouse-report*.json" },
+          { "filenamePattern": "*.wpt.json" },
+          { "filenamePattern": "*.vitals.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoLighthouseReport.openWith",
+        "title": "Open in Lighthouse Report Viewer",
+        "category": "Lighthouse Report Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoLighthouseReport.openSample",
+        "title": "Open the Sample .lighthouse.json",
+        "category": "Lighthouse Report Viewer"
+      },
+      {
+        "command": "zovoLighthouseReport.openWalkthrough",
+        "title": "Get Started",
+        "category": "Lighthouse Report Viewer"
+      },
+      {
+        "command": "zovoLighthouseReport.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Lighthouse Report Viewer"
+      },
+      {
+        "command": "zovoLighthouseReport.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Lighthouse Report Viewer"
+      },
+      {
+        "command": "zovoLighthouseReport.auditLighthouseReport",
+        "title": "Audit Lighthouse report (Pro, 1 free try)",
+        "category": "Lighthouse Report Viewer"
+      },
+      {
+        "command": "zovoLighthouseReport.diffLighthouseReport",
+        "title": "Compare two Lighthouse reports (Pro, 1 free try)",
+        "category": "Lighthouse Report Viewer"
+      },
+      {
+        "command": "zovoLighthouseReport.exportLighthouseInventory",
+        "title": "Export Lighthouse inventory (Pro, 1 free try)",
+        "category": "Lighthouse Report Viewer"
+      },
+      {
+        "command": "zovoLighthouseReport.zovoPro.auditLighthouseReport",
+        "title": "Zovo Pro: Audit Lighthouse report"
+      },
+      {
+        "command": "zovoLighthouseReport.zovoPro.diffLighthouseReport",
+        "title": "Zovo Pro: Compare two Lighthouse reports"
+      },
+      {
+        "command": "zovoLighthouseReport.zovoPro.exportLighthouseInventory",
+        "title": "Zovo Pro: Export Lighthouse inventory"
+      },
+      {
+        "command": "zovoLighthouseReport.zovoTitle.auditLighthouseReport",
+        "title": "Zovo Pro: Audit Lighthouse report"
+      },
+      {
+        "command": "zovoLighthouseReport.zovoTitle.diffLighthouseReport",
+        "title": "Zovo Pro: Compare two Lighthouse reports"
+      },
+      {
+        "command": "zovoLighthouseReport.zovoTitle.exportLighthouseInventory",
+        "title": "Zovo Pro: Export Lighthouse inventory"
+      },
+      {
+        "command": "zovoLighthouseReport.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLighthouseReport.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLighthouseReport.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLighthouseReport.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLighthouseReport.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLighthouseReport.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoLighthouseReport.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoLighthouseReport.zovoTitle.auditLighthouseReport",
+          "when": "activeCustomEditorId == 'zovo-lighthousereport.viewer' && config.zovoLighthouseReport.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLighthouseReport.zovoTitle.diffLighthouseReport",
+          "when": "activeCustomEditorId == 'zovo-lighthousereport.viewer' && config.zovoLighthouseReport.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLighthouseReport.zovoTitle.exportLighthouseInventory",
+          "when": "activeCustomEditorId == 'zovo-lighthousereport.viewer' && config.zovoLighthouseReport.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoLighthouseReport.openWith",
+          "when": "resourceFilename =~ /(\\.(lighthouse|lhr|wpt|vitals)\\.json|lighthouse-report.*\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoLighthouseReport.zovoPro.auditLighthouseReport",
+          "when": "resourceFilename =~ /(\\.(lighthouse|lhr|wpt|vitals)\\.json|lighthouse-report.*\\.json)$/i && !explorerResourceIsFolder && config.zovoLighthouseReport.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoLighthouseReport.zovoPro.diffLighthouseReport",
+          "when": "resourceFilename =~ /(\\.(lighthouse|lhr|wpt|vitals)\\.json|lighthouse-report.*\\.json)$/i && !explorerResourceIsFolder && config.zovoLighthouseReport.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoLighthouseReport.zovoPro.exportLighthouseInventory",
+          "when": "resourceFilename =~ /(\\.(lighthouse|lhr|wpt|vitals)\\.json|lighthouse-report.*\\.json)$/i && !explorerResourceIsFolder && config.zovoLighthouseReport.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoLighthouseReport.auditLighthouseReport", "when": "config.zovoLighthouseReport.showProTools" },
+        { "command": "zovoLighthouseReport.diffLighthouseReport", "when": "config.zovoLighthouseReport.showProTools" },
+        { "command": "zovoLighthouseReport.exportLighthouseInventory", "when": "config.zovoLighthouseReport.showProTools" },
+        { "command": "zovoLighthouseReport.zovoPro.auditLighthouseReport", "when": "false" },
+        { "command": "zovoLighthouseReport.zovoPro.diffLighthouseReport", "when": "false" },
+        { "command": "zovoLighthouseReport.zovoPro.exportLighthouseInventory", "when": "false" },
+        { "command": "zovoLighthouseReport.zovoTitle.auditLighthouseReport", "when": "false" },
+        { "command": "zovoLighthouseReport.zovoTitle.diffLighthouseReport", "when": "false" },
+        { "command": "zovoLighthouseReport.zovoTitle.exportLighthouseInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Lighthouse Report Viewer",
+      "properties": {
+        "zovoLighthouseReport.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Lighthouse, WebPageTest and Core Web Vitals JSON files up to this size open in Lighthouse Report Viewer."
+        },
+        "zovoLighthouseReport.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed audits, Core Web Vitals metrics, environment metadata and findings shown on one page."
+        },
+        "zovoLighthouseReport.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (audit, diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoLighthouseReport.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Lighthouse or Web Vitals files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoLighthouseReport.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.lighthousereport.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoLighthouseReport.start",
+        "title": "Get started with Lighthouse Report Viewer",
+        "description": "Inspect Lighthouse JSON, WebPageTest and Core Web Vitals reports offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Lighthouse or Web Vitals report",
+            "description": "Click any .lighthouse.json, .lhr.json, .wpt.json or .vitals.json file in the Explorer, or run Open in Lighthouse Report Viewer.\n[Open the sample .lighthouse.json](command:zovoLighthouseReport.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Lighthouse report open in Lighthouse Report Viewer showing category scores, Core Web Vitals, failing audits and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoLighthouseReport.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

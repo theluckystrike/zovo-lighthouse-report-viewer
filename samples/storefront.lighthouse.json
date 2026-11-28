@@ -1,0 +1,89 @@
+{
+  "lighthouseVersion": "12.2.1",
+  "requestedUrl": "http://staging.shop.example.com/checkout?api_key=sk_live_9918273645abcdef1234",
+  "finalDisplayedUrl": "http://staging.shop.example.com/checkout",
+  "fetchTime": "2026-11-28T05:10:00.000Z",
+  "configSettings": {
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate"
+  },
+  "environment": {
+    "networkUserAgent": "Mozilla/5.0 (Linux; Android 11) Chrome/130.0.0.0 Mobile",
+    "benchmarkIndex": 1420
+  },
+  "categories": {
+    "performance": {
+      "id": "performance",
+      "title": "Performance",
+      "score": 0.48,
+      "auditRefs": [
+        { "id": "largest-contentful-paint" },
+        { "id": "cumulative-layout-shift" },
+        { "id": "total-blocking-time" }
+      ]
+    },
+    "accessibility": {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "score": 0.86,
+      "auditRefs": []
+    },
+    "best-practices": {
+      "id": "best-practices",
+      "title": "Best Practices",
+      "score": 0.92,
+      "auditRefs": []
+    },
+    "seo": {
+      "id": "seo",
+      "title": "SEO",
+      "score": 0.96,
+      "auditRefs": []
+    }
+  },
+  "audits": {
+    "largest-contentful-paint": {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.34,
+      "numericValue": 4620,
+      "displayValue": "4.6 s"
+    },
+    "cumulative-layout-shift": {
+      "id": "cumulative-layout-shift",
+      "title": "Cumulative Layout Shift",
+      "score": 0.42,
+      "numericValue": 0.285,
+      "displayValue": "0.285"
+    },
+    "total-blocking-time": {
+      "id": "total-blocking-time",
+      "title": "Total Blocking Time",
+      "score": 0.38,
+      "numericValue": 740,
+      "displayValue": "740 ms"
+    },
+    "unused-javascript": {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0.25,
+      "numericValue": 820,
+      "displayValue": "Potential savings of 284 KiB",
+      "details": {
+        "overallSavingsMs": 820,
+        "overallSavingsBytes": 290816,
+        "sourcePath": "/Users/dev/storefront/dist/vendor.bundle.js"
+      }
+    },
+    "render-blocking-resources": {
+      "id": "render-blocking-resources",
+      "title": "Eliminate render-blocking resources",
+      "score": 0.52,
+      "numericValue": 340,
+      "displayValue": "Potential savings of 340 ms",
+      "details": {
+        "overallSavingsMs": 340
+      }
+    }
+  }
+}

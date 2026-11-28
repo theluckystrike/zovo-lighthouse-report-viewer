@@ -1,0 +1,11 @@
+{
+  "origin": "https://app.example.com",
+  "formFactor": "desktop",
+  "metrics": {
+    "LCP": { "p75": 2150, "unit": "ms" },
+    "INP": { "p75": 260, "unit": "ms" },
+    "CLS": { "p75": 0.06, "unit": "score" },
+    "FCP": { "p75": 1180, "unit": "ms" },
+    "TTFB": { "p75": 320, "unit": "ms" }
+  }
+}
