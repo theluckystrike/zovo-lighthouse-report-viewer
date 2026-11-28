@@ -1,6 +1,6 @@
 {
   "lighthouseVersion": "12.2.1",
-  "requestedUrl": "http://staging.shop.example.com/checkout?api_key=sk_live_9918273645abcdef1234",
+  "requestedUrl": "http://staging.shop.example.com/checkout?api_key=demo_auth_value_example_0001",
   "finalDisplayedUrl": "http://staging.shop.example.com/checkout",
   "fetchTime": "2026-11-28T05:10:00.000Z",
   "configSettings": {
